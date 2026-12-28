@@ -1,45 +1,11 @@
 # Changelog
-## 0.3.8 - 2026-08-20
+## 0.3.9 - 2026-12-28
 
-### Added
+- **Fixed.** executequery(..., all_varchar=True) now returns every value exactly as Fusion sent it. pandas used to guess column types while parsing the BI Publisher XML, so a text value such as 007 or 0100 became 7 or 100 and an amount such as 12.50 became 12.5 before the all_varchar conversion ran. all_varchar=False is unchanged.
+- **Fixed.** submit_fbdi_import and run_fbdi_workflow no longer send the placeholder InterfaceDetails=TO_DETERMINE to Fusion. The default JobOptions is now ExtractFileType=ALL, and JobName is sent in its validated, normalized form.
+- **Changed.** The bundled FBDI job catalog (data/fbdi_jobs.csv) now has 816 rows: 19 more jobs (bank statement imports, a receivables transaction import, and export jobs).
+- **Note.** copy2file_parallel retries each page itself and is intentionally not wrapped by the shared retry layer: wrapping it would switch the page retries off.
 
-- Automatic OpenAI-compatible model discovery using only an API URL and key.
-- Model discovery through the OpenAI-compatible `/models` route.
-- Automatic preferred-model selection and chat-completion verification.
-- Support for API URLs supplied as either a gateway root or `/v1` API root.
-- DuckDB AI SQL generation supporting DDL, DML, transactions, administration statements, and multi-statement scripts.
-- Explicit Oracle Fusion and DuckDB AI SQL execution targets.
-- Resumable CSV and Parquet part-file extraction.
-- Checkpoint verification, manifests, SHA-256 hashes, and failed-page splitting.
-- Expanded Local Data Library, FBDI, ESS, and BI Publisher capabilities.
-- Comprehensive replacement README covering the complete QuerySaaS feature set.
-
-### Changed
-
-- Increased the canonical parallel worker limit to 32.
-- Changed automatic parallel planning to use up to 32 workers.
-- Changed automatic pending-page planning to use up to 64 pending pages.
-- Preserved Oracle Fusion AI SQL as read-only.
-- Allowed complete DuckDB SQL generation, including unrestricted valid DDL and DML.
-- Preserved legacy Fusion methods while documenting canonical replacements.
-
-### Performance
-
-- Validated a 9,549,914-row GL_BALANCES extraction using 32 workers.
-- Completed the QuerySaaS pipeline in approximately 56 minutes.
-- Achieved approximately 2,843 rows per second.
-- Completed with no failed requests or retries.
-- Completed with no malformed rows, empty primary keys, ordering errors, or adjacent duplicate keys.
-
-### Validation
-
-- 206 tests passed.
-- 1 test skipped.
-- Automatic AI model-discovery tests passed.
-- OpenAI-compatible transport tests passed.
-- DuckDB AI SQL tests passed.
-- Oracle Fusion SQL safety tests passed.
-- Parallel extraction and planning tests passed.
 ## 0.3.7 - 2026-08-18
 ### Added
 - Automatic row-count planning for chunk size, workers, pending pages, and total chunks.
