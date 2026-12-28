@@ -73,7 +73,7 @@ install_fbdi_orchestration_methods(FusionConnection)
 # QUERYSAAS-FBDI-PARALLEL-MONITOR-END
 # QUERYSAAS-FBDI-UNIFIED-IMPORT-END
 # QUERYSAAS-FBDI-PACKAGE-GENERATOR-END
-__version__ = "0.3.8"
+__version__ = "0.3.9"
 __all__=['connect','FusionConnection','fusionconnect','build_auth_header','execute_query','provision_bip_report','SUPPORTED_PROVIDERS','PLANNED_PROVIDERS','OracleSqlPlanner','SqlPlan','CountQueryResult','LocalFileCopyResult','copy_fusion_to_local','copy_fusion_to_local_parallel','count_query','limit_query','page_query','validate_query']
 # QUERYSAAS-BIP-BEGIN
 from .bip import install_bip_methods
