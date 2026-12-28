@@ -232,7 +232,7 @@ python -m pip install querysaas
 ### Install a specific version
 
 ```bash
-python -m pip install querysaas==0.3.8
+python -m pip install querysaas==0.3.9
 ```
 
 ### Upgrade
@@ -244,7 +244,7 @@ python -m pip install --upgrade querysaas
 ### Install from a local wheel
 
 ```bash
-python -m pip install dist/querysaas-0.3.8-py3-none-any.whl
+python -m pip install dist/querysaas-0.3.9-py3-none-any.whl
 ```
 
 ### Development installation
@@ -700,6 +700,10 @@ all_varchar
 overwrite
 ```
 
+`all_varchar=True` keeps every value exactly as Fusion sent it. Text such as `007` or `0100` and amounts such as `12.50`
+are not converted to numbers. Releases before 0.3.9 returned `7`, `100` and `12.5` for those values. With `all_varchar=False`
+the columns are still typed numbers and dates.
+
 ---
 
 ## Resumable CSV and Parquet part datasets
@@ -1028,6 +1032,9 @@ QuerySaaS includes a packaged FBDI registry at:
 ```text
 src/querysaas/data/fbdi_jobs.csv
 ```
+
+The packaged registry lists 816 FBDI jobs. `get_fbdi_jobs()` can also read the live registry from your Oracle Fusion
+environment, which can list more; the packaged file is the fallback when the live read is unavailable.
 
 The registry supports metadata such as:
 
@@ -1808,18 +1815,18 @@ python -m twine check dist/*
 
 ### Inspect artifacts
 
-Expected files for version 0.3.8:
+Expected files for version 0.3.9:
 
 ```text
-dist/querysaas-0.3.8-py3-none-any.whl
-dist/querysaas-0.3.8.tar.gz
+dist/querysaas-0.3.9-py3-none-any.whl
+dist/querysaas-0.3.9.tar.gz
 ```
 
 ### Clean-environment test
 
 ```bash
 python -m venv .release-verify
-.release-verify/Scripts/python.exe -m pip install dist/querysaas-0.3.8-py3-none-any.whl
+.release-verify/Scripts/python.exe -m pip install dist/querysaas-0.3.9-py3-none-any.whl
 .release-verify/Scripts/python.exe -c "import querysaas; print(querysaas.__version__)"
 ```
 
@@ -2097,7 +2104,7 @@ querysaas/
       pipeline.py
       parallel_parts.py
       local_data.py
-      bipublisher.py
+      bip.py
       fbdi.py
       ai.py
       ai_context.py
