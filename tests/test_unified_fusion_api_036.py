@@ -3,6 +3,19 @@ import pytest
 import querysaas
 from querysaas import FusionConnection
 from querysaas.fusion_api import LEGACY_METHOD_MAP, _select_mode
+from pathlib import Path
+import re
+
+
+def _declared_version():
+    """The version declared in pyproject.toml (the single source of truth for a release)."""
+    text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8-sig")
+    try:
+        import tomllib
+        return tomllib.loads(text)["project"]["version"]
+    except ImportError:
+        return re.search(r'(?m)^version\s*=\s*"([^"]+)"', text).group(1)
+
 
 
 class CountResult:
@@ -32,7 +45,7 @@ class FakeConnection:
 
 
 def test_version_and_methods():
-    assert querysaas.__version__ == "0.3.8"
+    assert querysaas.__version__ == _declared_version()
     for name in ["execute_fusion_query", "count_fusion_query", "copy_fusion_query_to_file", "copy_fusion_table_to_duckdb", "sync_fusion_query_to_duckdb"]:
         assert callable(getattr(FusionConnection, name))
     for name in LEGACY_METHOD_MAP:
