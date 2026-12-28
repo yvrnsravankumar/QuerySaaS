@@ -1,4 +1,4 @@
-﻿"""QuerySaaS public API."""
+"""QuerySaaS public API."""
 from .oracle_fusion import FusionConnection, fusionconnect, build_auth_header, execute_query, provision_bip_report, CountQueryResult
 from .registry import connect, SUPPORTED_PROVIDERS, PLANNED_PROVIDERS
 from .pipeline import LocalFileCopyResult, copy_fusion_to_local, copy_fusion_to_local_parallel, install_pipeline_methods
@@ -7,6 +7,72 @@ from .sql import OracleSqlPlanner, SqlPlan, count_query, limit_query, page_query
 from .exceptions import *
 install_pipeline_methods(FusionConnection)
 install_fbdi_methods(FusionConnection)
+# QUERYSAAS-FBDI-PACKAGE-GENERATOR-BEGIN
+from .fbdi_package import (
+    FUSION_RELEASE_SQL,
+    READY_FOR_UPLOAD,
+    FbdiPackageError,
+    FusionReleaseDetectionError,
+    FusionReleaseInfo,
+    FbdiCsvInput,
+    FbdiPackageMember,
+    FbdiPackageResult,
+    detect_fusion_release,
+    load_fbdi_catalog_process,
+    inspect_fbdi_package,
+    build_fbdi_package_from_csvs,
+    build_fbdi_sample_package,
+    install_fbdi_package_methods,
+)
+install_fbdi_package_methods(FusionConnection)
+# QUERYSAAS-FBDI-UNIFIED-IMPORT-BEGIN
+from .fbdi_upload import (
+    ERP_INTEGRATIONS_PATH,
+    ERP_INTEGRATIONS_MEDIA_TYPE,
+    IMPORT_SUBMITTED,
+    IMPORT_OUTCOME_UNCERTAIN,
+    DEFAULT_CALLBACK_URL,
+    DEFAULT_NOTIFICATION_CODE,
+    DEFAULT_JOB_OPTIONS,
+    FbdiImportError,
+    FbdiImportOutcomeUncertainError,
+    FbdiImportRequest,
+    FbdiImportBatchItemResult,
+    FbdiImportBatchResult,
+    FbdiImportSubmissionResult,
+    submit_fbdi_import,
+    submit_fbdi_imports_parallel,
+    install_fbdi_import_methods,
+)
+install_fbdi_import_methods(FusionConnection)
+# QUERYSAAS-FBDI-PARALLEL-MONITOR-BEGIN
+from .fbdi_monitor import (
+    FbdiMonitorError,
+    FbdiMonitorRequest,
+    FbdiMonitorItemResult,
+    FbdiMonitorBatchResult,
+    monitor_fbdi_import,
+    monitor_fbdi_imports_parallel,
+    monitor_fbdi_submission_batch,
+    install_fbdi_monitor_methods,
+)
+install_fbdi_monitor_methods(FusionConnection)
+# QUERYSAAS-FBDI-END-TO-END-BEGIN
+from .fbdi_orchestration import (
+    FbdiOrchestrationError,
+    FbdiWorkflowRequest,
+    FbdiWorkflowResult,
+    FbdiWorkflowBatchItemResult,
+    FbdiWorkflowBatchResult,
+    run_fbdi_workflow,
+    run_fbdi_workflows_parallel,
+    install_fbdi_orchestration_methods,
+)
+install_fbdi_orchestration_methods(FusionConnection)
+# QUERYSAAS-FBDI-END-TO-END-END
+# QUERYSAAS-FBDI-PARALLEL-MONITOR-END
+# QUERYSAAS-FBDI-UNIFIED-IMPORT-END
+# QUERYSAAS-FBDI-PACKAGE-GENERATOR-END
 __version__ = "0.3.8"
 __all__=['connect','FusionConnection','fusionconnect','build_auth_header','execute_query','provision_bip_report','SUPPORTED_PROVIDERS','PLANNED_PROVIDERS','OracleSqlPlanner','SqlPlan','CountQueryResult','LocalFileCopyResult','copy_fusion_to_local','copy_fusion_to_local_parallel','count_query','limit_query','page_query','validate_query']
 # QUERYSAAS-BIP-BEGIN
@@ -130,3 +196,25 @@ from .ai import (
 )
 # QUERYSAAS-AI-AUTO-MODEL-DISCOVERY-EXPORTS-END
 
+# QUERYSAAS-FUSION-ENVIRONMENT-BEGIN
+from .environment import FusionEnvironment, detect_fusion_environment, install_environment_methods
+install_environment_methods(FusionConnection)
+# QUERYSAAS-FUSION-ENVIRONMENT-END
+
+# QUERYSAAS-FUSION-TRANSPORT-BEGIN
+from .fusion_transport import (
+    FusionTransportError, FusionTransportAuthenticationError,
+    FusionTransportAuthorizationError, FusionTransportTimeoutError,
+    FusionTransportResponseError, FusionSoapFaultError,
+    FusionTransportResponse, call_rest_api, call_soap_api,
+    install_fusion_transport_methods,
+)
+install_fusion_transport_methods(FusionConnection)
+# QUERYSAAS-FUSION-TRANSPORT-END
+# QUERYSAAS-HDL-PIPELINE-BEGIN
+from .hdl_package import HdlPackageError, HdlPackageMember, HdlPackageResult, detect_hdl_object, build_hdl_package
+from .hdl_api import HdlApiError, HdlAuthenticationError, HdlAuthorizationError, HdlTimeoutError, HdlSubmissionResult, install_hdl_api_methods
+from .hdl_orchestration import HdlPipelineError, HdlPipelineStep, HdlPipelineStepResult, HdlPipelineResult, run_hdl_pipeline, install_hdl_orchestration_methods
+install_hdl_api_methods(FusionConnection)
+install_hdl_orchestration_methods(FusionConnection)
+# QUERYSAAS-HDL-PIPELINE-END

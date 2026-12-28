@@ -532,9 +532,12 @@ class FusionConnection:
             return pd.DataFrame()
 
         try:
+            # all_varchar=True must keep every value exactly as Fusion sent it. Without dtype, pandas guesses each
+            # column's type while parsing, so 007 becomes 7 and 12.50 becomes 12.5 BEFORE the conversion below runs.
             dataframe = pd.read_xml(
                 StringIO(xml_text),
                 parser="etree",
+                dtype=str if all_varchar else None,
             )
         except ValueError as error:
             error_text = str(error).lower()
